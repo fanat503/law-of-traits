@@ -1,0 +1,50 @@
+# Line endings: LF in the repository and in the working tree on every OS.
+# Bank manifests store sha256 of file bytes, so CRLF/LF drift would change hashes.
+* text=auto eol=lf
+
+# Text files (explicit, so a wrong auto-detection cannot turn them into binary)
+*.py     text eol=lf diff=python
+*.md     text eol=lf diff=markdown
+*.toml   text eol=lf
+*.yaml   text eol=lf
+*.yml    text eol=lf
+*.json   text eol=lf
+*.jsonl  text eol=lf
+*.csv    text eol=lf
+*.txt    text eol=lf
+*.cfg    text eol=lf
+*.ini    text eol=lf
+*.cff    text eol=lf
+*.ipynb  text eol=lf
+# Notebooks: strip outputs once `nbstripout --install` has been run in the clone.
+# *.ipynb filter=nbstripout
+
+# Windows-only scripts need CRLF
+*.bat    text eol=crlf
+*.cmd    text eol=crlf
+
+# Generated: collapsed in GitHub diffs, never edited by hand
+uv.lock  text eol=lf linguist-generated=true
+
+# Binary: never normalised, never diffed as text
+*.pt           binary
+*.pth          binary
+*.safetensors  binary
+*.bin          binary
+*.npy          binary
+*.npz          binary
+*.parquet      binary
+*.pkl          binary
+*.png          binary
+*.jpg          binary
+*.pdf          binary
+*.zip          binary
+*.gz           binary
+
+# Left out of `git archive` (a history-free tree for release; see scripts/release.py)
+.gitattributes  export-ignore
+.gitignore      export-ignore
+.github/        export-ignore
+AGENTS.md       export-ignore
+CLAUDE.md       export-ignore
+sandbox/        export-ignore
