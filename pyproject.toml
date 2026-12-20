@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "law-of-traits"
+version = "0.1.0"
+description = "Measuring when behavioural traits appear in language-model pretraining and how they transfer across domains."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+# No authors or URLs on purpose (anonymous review).
+dependencies = [
+    "torch",
+    "transformers",
+    "numpy",
+    "scipy",
+    "scikit-learn",
+    "pydantic>=2",
+    "pyyaml",
+]
+# After the first `uv sync`, replace the bare names with the tested lower
+# bounds, e.g. "torch>=<resolved version>".
+
+[dependency-groups]
+dev = ["pytest", "ruff", "mypy", "types-PyYAML"]
+analysis = ["pandas", "matplotlib"]
+notebooks = ["jupyterlab", "ipykernel", "nbstripout"]
+
+[tool.uv]
+default-groups = ["dev"]
+# Set at first lock: exclude-newer = "YYYY-MM-DDT00:00:00Z"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/law_of_traits"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.11"
+mypy_path = "src"
+check_untyped_defs = true
+warn_unused_ignores = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = ["slow: real model download (make test-slow)"]
