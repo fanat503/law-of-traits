@@ -1,10 +1,6 @@
-# Ranges for external platforms (Kaggle, Colab). Source of truth is pyproject.toml.
-# On those platforms DO NOT use uv.lock: preinstalled torch/CUDA must be kept.
-# `pip install -r` leaves already-satisfied packages alone.
-# No upper bounds on purpose. Exact versions are recorded per run in RunRecord.env.
 # Lower bounds are placeholders until taken from uv.lock (see Makefile/README).
 torch>=2.4
-transformers>=4.51   # Qwen3 support, from memory: verify
+transformers>=4.51
 numpy>=1.26
 scipy>=1.11
 scikit-learn>=1.4
